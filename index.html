@@ -1,0 +1,330 @@
+<title>QLTT ĐT-QLNCKH&amp;HTQT</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: thanh điều hướng tối bên trái + vùng làm việc sáng; thu gọn thành thanh ngang trên điện thoại */
+:root{
+  --bg:#f4f7fa; --surface:#ffffff; --fg:#1d2a38; --muted:#5d6b7a; --line:#dde4ea;
+  --navy:#0b2545; --navy-fg:#dbe7f1; --accent:#15739a; --accent-soft:#d6eaf5; --accent-fg:#ffffff;
+  --good:#0f7a52; --good-soft:#d8f2e6; --warn:#9a5b00; --warn-soft:#fdeccc; --bad:#b42318; --bad-soft:#fde2df;
+  --font:"Inter","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1620; --surface:#16212d; --fg:#e3eaf1; --muted:#9aabbb; --line:#26364a;
+  --navy:#08111c; --navy-fg:#c7d6e4; --accent:#3fa9d1; --accent-soft:#16364a; --accent-fg:#06121c;
+  --good:#5fd1a2; --good-soft:#123a2c; --warn:#f0b75a; --warn-soft:#3b2c10; --bad:#ff8a7d; --bad-soft:#3d1a17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1620; --surface:#16212d; --fg:#e3eaf1; --muted:#9aabbb; --line:#26364a;
+  --navy:#08111c; --navy-fg:#c7d6e4; --accent:#3fa9d1; --accent-soft:#16364a; --accent-fg:#06121c;
+  --good:#5fd1a2; --good-soft:#123a2c; --warn:#f0b75a; --warn-soft:#3b2c10; --bad:#ff8a7d; --bad-soft:#3d1a17; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.5}
+*{box-sizing:border-box}
+a{color:var(--accent);text-decoration:none;cursor:pointer} a:hover{text-decoration:underline}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.demo-bar{background:var(--warn-soft);color:var(--warn);font-size:12.5px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.demo-bar select{font:inherit;padding:2px 6px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.shell{display:flex;min-height:calc(100% - 34px)}
+.side{background:var(--navy);color:var(--navy-fg);width:236px;flex-shrink:0;padding:18px 12px}
+.side .brand{padding:0 10px 14px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:10px}
+.side .brand small{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.side .brand b{color:#fff;font-size:15px}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav a{color:var(--navy-fg);padding:8px 10px;border-radius:8px;white-space:nowrap}
+.side nav a:hover{background:rgba(255,255,255,.08);text-decoration:none}
+.side nav a.on{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;justify-content:flex-end;align-items:center;gap:14px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--surface);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.content{padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1180px;width:100%}
+h1{font-size:22px;margin:0;color:var(--fg);text-wrap:balance} h2{font-size:16px;margin:0 0 12px}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:20px}
+.ph p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))} .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.split{display:grid;gap:18px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.stat .l{color:var(--muted);font-size:13px} .stat .v{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:7px 13px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.btn:hover{border-color:var(--accent)} .btn.p{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)} .btn.d{color:var(--bad)} .btn.sm{padding:3px 9px;font-size:12px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.in{width:100%;padding:8px 11px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px} .filters .in{width:auto;flex:1 1 180px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;background:color-mix(in srgb,var(--accent-soft) 45%,var(--surface));color:var(--muted);font-weight:600;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top} tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:500;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.gray{background:color-mix(in srgb,var(--line) 70%,transparent);color:var(--muted)}
+.flash{border-radius:8px;padding:10px 14px;margin-bottom:14px;background:var(--good-soft);color:var(--good)} .flash.err{background:var(--bad-soft);color:var(--bad)}
+.steps{display:flex;flex-wrap:wrap;gap:8px} .steps span{padding:4px 12px;border-radius:99px;font-size:13px;background:color-mix(in srgb,var(--line) 60%,transparent);color:var(--muted)}
+.steps span.done{background:var(--good-soft);color:var(--good)} .steps span.cur{background:var(--accent);color:var(--accent-fg)}
+.list{list-style:none;margin:0;padding:0} .list li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px} .list li:last-child{border-bottom:0}
+.muted{color:var(--muted)} .small{font-size:12.5px}
+.bars li{display:grid;grid-template-columns:minmax(0,8rem) 1fr 2rem;gap:8px;align-items:center;padding:4px 0;border:0}
+.bar{height:14px;border-radius:4px;background:color-mix(in srgb,var(--line) 60%,transparent)} .bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.hero{background:linear-gradient(110deg,#0f5577,#1b8fb5);color:#fff;border-radius:16px;padding:28px}
+.hero h1{color:#fff;font-size:26px} .hero p{opacity:.9;max-width:60ch}
+.pub-head{background:var(--navy);color:#fff;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.pub-head small{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.cert{border:7px double var(--accent);padding:36px;text-align:center;background:var(--surface);border-radius:4px}
+.cert .t{font-size:28px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin:22px 0}
+.code{font-family:ui-monospace,Menlo,monospace;letter-spacing:.12em}
+.timer{position:sticky;top:0;z-index:2;text-align:center;font-weight:600;padding:8px;border-radius:8px;background:var(--accent-soft);color:var(--accent);margin-bottom:12px;font-variant-numeric:tabular-nums}
+label.opt{display:flex;gap:8px;padding:4px 6px;border-radius:6px;cursor:pointer} label.opt:hover{background:var(--bg)}
+@media (max-width:820px){.shell{flex-direction:column}.side{width:auto;padding:10px}.side nav{flex-direction:row;overflow-x:auto}.side .brand{border:0;margin:0;padding-bottom:6px}.split{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="demo-bar">
+  <span><b>Bản dùng thử.</b> Dữ liệu mẫu chỉ nằm trong trình duyệt của anh/chị, tải lại trang sẽ trở về ban đầu.</span>
+  <label>Xem với vai trò:
+    <select id="role">
+      <option value="guest">Khách (trang công khai)</option>
+      <option value="staff" selected>Cán bộ phòng ĐT-QLNCKH&amp;HTQT</option>
+      <option value="lecturer">Giảng viên (TS.BS Trần Văn Lân)</option>
+      <option value="learner">Học viên (BS Hoàng Văn An)</option>
+    </select>
+  </label>
+</div>
+<div id="app"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const d=(off)=>{const x=new Date();x.setDate(x.getDate()+off);return x};
+const fd=x=>x?new Date(x).toLocaleDateString("vi-VN"):"—";
+
+const USERS={staff:{id:2,name:"Nguyễn Thị Hoa",label:"Cán bộ phòng"},lecturer:{id:3,name:"Trần Văn Lân",label:"Giảng viên"},learner:{id:6,name:"Hoàng Văn An",label:"Học viên"}};
+const DB={
+ users:[
+  {id:2,name:"Nguyễn Thị Hoa",email:"canbo@rhm.vn",role:"Cán bộ phòng",dep:"Phòng ĐT-QLNCKH&HTQT",status:"ACTIVE"},
+  {id:3,name:"Trần Văn Lân",email:"gv.lan@rhm.vn",role:"Giảng viên",dep:"Khoa Phẫu thuật Hàm mặt",status:"ACTIVE",title:"TS.BS"},
+  {id:4,name:"Lê Thị Mai",email:"gv.mai@rhm.vn",role:"Giảng viên",dep:"Khoa Chỉnh nha",status:"ACTIVE",title:"ThS.BS"},
+  {id:5,name:"Phạm Minh Đức",email:"gv.duc@rhm.vn",role:"Giảng viên",dep:"Khoa Nha chu",status:"ACTIVE",title:"BSCKII"},
+  {id:6,name:"Hoàng Văn An",email:"hocvien1@gmail.com",role:"Học viên",dep:"Ngoài bệnh viện",status:"ACTIVE"},
+  {id:7,name:"Đỗ Thị Bình",email:"hocvien2@gmail.com",role:"Học viên",dep:"Ngoài bệnh viện",status:"ACTIVE"},
+  {id:8,name:"Vũ Quang Huy",email:"hocvien3@gmail.com",role:"Học viên",dep:"Khoa Răng trẻ em",status:"ACTIVE"},
+  {id:9,name:"Ngô Thị Chờ",email:"cho.duyet@gmail.com",role:"Học viên",dep:"Ngoài bệnh viện",status:"PENDING"},
+ ],
+ courses:[
+  {id:1,code:"DT-2026-01",title:"Cập nhật kỹ thuật cấy ghép Implant nha khoa",type:"Khoá đào tạo",status:"ONGOING",start:d(-3),end:d(10),loc:"Hội trường tầng 5",hours:24,lecturer:3,desc:"Khoá đào tạo liên tục cho bác sĩ RHM: chẩn đoán, lập kế hoạch, kỹ thuật đặt Implant, phục hình trên Implant.",
+   files:["Chuong-trinh-khoa-Implant.pdf","Bai-giang-buoi-1.pptx"],
+   sessions:[{id:1,title:"Buổi 1: Lý thuyết",at:d(-3),code:"IMPL0001",present:[6,7,8]},{id:2,title:"Buổi 2: Thực hành",at:d(0),code:"IMPL0002",present:[7]}],
+   enroll:[{u:6,s:"APPROVED"},{u:7,s:"APPROVED"},{u:8,s:"APPROVED"}],
+   quiz:{title:"Kiểm tra cuối khoá",min:3,pass:5,subs:{7:6.7},qs:[
+    ["Thời gian tích hợp xương thông thường của Implant hàm dưới?",["2–4 tuần","2–4 tháng","6–12 tháng","Ngay lập tức"],1],
+    ["Khoảng cách an toàn tối thiểu từ Implant tới ống răng dưới?",["0,5 mm","2 mm","5 mm","10 mm"],1],
+    ["Phim nào thường dùng đánh giá thể tích xương trước cấy ghép?",["Phim cận chóp","Phim cắn","CBCT","Phim sọ nghiêng"],2]]},certs:{}},
+  {id:2,code:"HT-2026-02",title:"Hội thảo Chỉnh nha không mắc cài",type:"Hội thảo",status:"OPEN",start:d(20),end:d(21),loc:"Phòng họp A",hours:8,lecturer:4,desc:"Hội thảo về khay chỉnh nha trong suốt, có báo cáo viên quốc tế.",files:["Chuong-trinh-hoi-thao.pdf"],sessions:[],enroll:[{u:7,s:"PENDING"}],quiz:null,certs:{}},
+  {id:3,code:"HN-2026-03",title:"Hội nghị Răng Hàm Mặt toàn quốc 2026",type:"Hội nghị",status:"FINISHED",start:d(-60),end:d(-58),loc:"Trung tâm Hội nghị Quốc gia",hours:16,lecturer:null,desc:"",files:[],sessions:[],enroll:[{u:6,s:"APPROVED"}],quiz:null,certs:{6:"RHM-2026-3-001"}},
+ ],
+ projects:[
+  {id:1,code:"NCKH-2026-001",title:"Đánh giá hiệu quả điều trị khe hở môi vòm miệng bằng kỹ thuật mới",level:"Cấp cơ sở",field:"Phẫu thuật hàm mặt",leader:3,members:[[4,"Thư ký"],[5,"Thành viên"]],status:"APPROVED",start:d(-200),end:d(165),budget:150000000,
+   ms:[{t:"Hoàn thành đề cương chi tiết",due:d(-150),done:d(-152)},{t:"Báo cáo tiến độ giữa kỳ",due:d(-5),done:null},{t:"Báo cáo tổng kết",due:d(150),done:null}],
+   hist:[["Đăng ký","Trần Văn Lân",d(-230)],["Đang xét duyệt","Nguyễn Thị Hoa",d(-220)],["Đang thực hiện","Nguyễn Thị Hoa",d(-205)]],files:["Thuyet-minh-de-tai-001.pdf"]},
+  {id:2,code:"NCKH-2026-002",title:"Tỷ lệ sâu răng ở trẻ 6–12 tuổi tại Hà Nội",level:"Cấp cơ sở",field:"Răng trẻ em",leader:5,members:[],status:"REGISTERED",start:d(30),end:d(395),budget:null,ms:[],hist:[["Đăng ký","Phạm Minh Đức",d(-4)]],files:["Thuyet-minh-de-tai-002.pdf"]},
+  {id:3,code:"NCKH-2026-003",title:"Ứng dụng AI phân tích phim sọ nghiêng trong chỉnh nha",level:"Cấp Bộ",field:"Chỉnh nha",leader:4,members:[[3,"Thành viên"]],status:"REVIEWING",start:null,end:null,budget:480000000,ms:[],hist:[["Đăng ký","Lê Thị Mai",d(-40)],["Đang xét duyệt","Nguyễn Thị Hoa",d(-30)]],files:[]},
+  {id:4,code:"NCKH-2025-007",title:"Đánh giá kết quả điều trị viêm nha chu bằng laser",level:"Cấp cơ sở",field:"Nha chu",leader:5,members:[],status:"COMPLETED",start:d(-500),end:d(-30),budget:90000000,result:"Nghiệm thu đạt loại Xuất sắc",pub:true,ms:[],hist:[["Đã nghiệm thu","Nguyễn Thị Hoa",d(-30)]],files:[]},
+ ],
+ docs:[
+  {id:1,title:"Biên bản ghi nhớ hợp tác đào tạo với Đại học Osaka",cat:"Thoả thuận hợp tác",no:"MOU-2025-03",date:d(-300),partner:"Đại học Osaka (Nhật Bản)",min:"all",pub:true,sum:"Trao đổi bác sĩ nội trú, hợp tác nghiên cứu phẫu thuật chỉnh hình xương hàm 2025–2030."},
+  {id:2,title:"Công văn cử đoàn công tác Hàn Quốc",cat:"Công văn",no:"125/BV-ĐT",date:d(-40),partner:"Đại học Quốc gia Seoul (Hàn Quốc)",min:"staff",pub:false,sum:""},
+  {id:3,title:"Mẫu đơn đăng ký đề tài NCKH cấp cơ sở",cat:"Biểu mẫu",no:"",date:d(-100),partner:"",min:"all",pub:true,sum:""},
+  {id:4,title:"Mẫu báo cáo kết quả đoàn ra",cat:"Biểu mẫu",no:"",date:d(-90),partner:"",min:"all",pub:true,sum:""},
+ ],
+ profile:{3:{quals:[["Tiến sĩ","Răng Hàm Mặt","Đại học Y Hà Nội",2015],["Bác sĩ","Răng Hàm Mặt","Đại học Y Hà Nội",2005]],certs:[["Chứng chỉ hành nghề KCB","Bộ Y tế",d(40)]],pubs:[["Đánh giá kết quả phẫu thuật chỉnh hình xương hàm dưới lùi","Tạp chí Y học Việt Nam",2023]]},
+          6:{quals:[["Bác sĩ","Răng Hàm Mặt","Đại học Y Dược Thái Nguyên",2021]],certs:[],pubs:[]}},
+};
+const PSTAT={REGISTERED:"Đăng ký",REVIEWING:"Đang xét duyệt",APPROVED:"Đang thực hiện",ACCEPTANCE:"Đang nghiệm thu",COMPLETED:"Đã nghiệm thu",REJECTED:"Không được duyệt"};
+const CSTAT={OPEN:"Đang mở đăng ký",ONGOING:"Đang diễn ra",FINISHED:"Đã kết thúc"};
+const ESTAT={PENDING:"Chờ duyệt",APPROVED:"Đã duyệt",REJECTED:"Từ chối"};
+const TRANS=[["REGISTERED","REVIEWING","Đưa ra hội đồng xét duyệt","staff"],["REVIEWING","APPROVED","Phê duyệt, cho thực hiện","staff"],["REVIEWING","REJECTED","Không duyệt","staff"],["REJECTED","REGISTERED","Nộp lại hồ sơ","leader"],["APPROVED","ACCEPTANCE","Đề nghị nghiệm thu","leader"],["ACCEPTANCE","APPROVED","Yêu cầu bổ sung","staff"],["ACCEPTANCE","COMPLETED","Nghiệm thu đạt","staff"]];
+const tone=s=>({ACTIVE:"good",APPROVED:"good",OPEN:"good",ONGOING:"good",COMPLETED:"good",PENDING:"warn",REGISTERED:"warn",REVIEWING:"warn",ACCEPTANCE:"warn",REJECTED:"bad",FINISHED:"gray"}[s]||"");
+const pill=(t,s)=>`<span class="pill ${tone(s)}">${esc(t)}</span>`;
+const uname=id=>DB.users.find(u=>u.id===id)?.name||"—";
+
+let role="staff", view="tong-quan", sel=null, flash=null, quizRun=null, timerId=null;
+const me=()=>USERS[role];
+const isStaff=()=>role==="staff";
+const canManageCourse=c=>isStaff()||(role==="lecturer"&&c.lecturer===me().id);
+const canSeeProject=p=>isStaff()||p.leader===me()?.id||p.members.some(m=>m[0]===me()?.id);
+
+function go(v,s=null,msg=null,err=false){view=v;sel=s;flash=msg?{msg,err}:null;if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);render();window.scrollTo(0,0)}
+function act(fn,msg,err){fn();flash=msg?{msg,err}:null;render()}
+
+function nav(){
+  const items=[["tong-quan","Bảng điều khiển"],["ho-so","Hồ sơ cá nhân"],["khoa-hoc","Khoá học & hội thảo"],["de-tai","Đề tài NCKH"],["tai-lieu","Tài liệu HTQT"],["tim-kiem","Tìm kiếm"]];
+  if(isStaff())items.push(["nguoi-dung","Người dùng"],["bao-cao","Báo cáo thống kê"]);
+  return `<aside class="side"><div class="brand"><small>BV Răng Hàm Mặt TW Hà Nội</small><b>ĐT-QLNCKH&amp;HTQT</b></div><nav>${items.map(([k,l])=>`<a data-go="${k}" class="${view===k?"on":""}">${l}</a>`).join("")}</nav></aside>`;
+}
+function ph(t,sub,actions=""){return `<div class="ph"><div><h1>${esc(t)}</h1>${sub?`<p>${esc(sub)}</p>`:""}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${actions}</div></div>${flash?`<div class="flash ${flash.err?"err":""}">${esc(flash.msg)}</div>`:""}`}
+const exportBtn=`<button class="btn" data-x="export">Xuất Excel</button>`;
+
+const V={};
+V["tong-quan"]=()=>{
+  if(isStaff()){
+    const pu=DB.users.filter(u=>u.status==="PENDING").length, pe=DB.courses.reduce((a,c)=>a+c.enroll.filter(e=>e.s==="PENDING").length,0);
+    const pp=DB.projects.filter(p=>["REGISTERED","REVIEWING","ACCEPTANCE"].includes(p.status)).length;
+    const late=DB.projects.flatMap(p=>p.ms.filter(m=>!m.done&&m.due<new Date()).map(m=>({p,m})));
+    return ph("Xin chào, "+me().name,"Tổng quan công việc của phòng")+`<div class="grid g4">
+      ${stat("Tài khoản chờ duyệt",pu,"nguoi-dung")}${stat("Đăng ký khoá học chờ duyệt",pe,"khoa-hoc")}${stat("Đề tài cần xử lý",pp,"de-tai")}${stat("Khoá học đang mở",DB.courses.filter(c=>c.status!=="FINISHED").length,"khoa-hoc")}</div>
+      <div class="grid g2" style="margin-top:16px"><div class="card"><h2>Mốc tiến độ đề tài quá hạn</h2><ul class="list">${late.map(({p,m})=>`<li><a data-go="de-tai" data-id="${p.id}">${p.code}: ${esc(m.t)}</a><span style="color:var(--bad)">${fd(m.due)}</span></li>`).join("")||'<li class="muted">Không có.</li>'}</ul></div>
+      <div class="card"><h2>Sắp diễn ra</h2><ul class="list">${DB.courses.filter(c=>c.start>new Date()).map(c=>`<li><a data-go="khoa-hoc" data-id="${c.id}">${esc(c.title)}</a><span>${fd(c.start)}</span></li>`).join("")}</ul><p class="small" style="color:var(--warn)">1 chứng chỉ hành nghề của cán bộ sẽ hết hạn trong 60 ngày tới.</p></div></div>`;
+  }
+  const mine=DB.courses.filter(c=>c.enroll.some(e=>e.u===me().id)||c.lecturer===me().id);
+  const pj=DB.projects.filter(canSeeProject);
+  return ph("Xin chào, "+me().name,"Hoạt động học tập và nghiên cứu của bạn")+`<div class="grid g4">${stat("Khoá học của tôi",mine.length,"khoa-hoc")}${stat("Đề tài tham gia",pj.length,"de-tai")}${stat("Giấy chứng nhận",DB.courses.filter(c=>c.certs[me().id]).length,"ho-so")}</div>
+   <div class="grid g2" style="margin-top:16px"><div class="card"><h2>Khoá học</h2><ul class="list">${mine.map(c=>`<li><a data-go="khoa-hoc" data-id="${c.id}">${esc(c.title)}</a>${pill(CSTAT[c.status],c.status)}</li>`).join("")||'<li class="muted">Chưa có.</li>'}</ul></div>
+   <div class="card"><h2>Đề tài</h2><ul class="list">${pj.map(p=>`<li><a data-go="de-tai" data-id="${p.id}">${p.code}: ${esc(p.title)}</a>${pill(PSTAT[p.status],p.status)}</li>`).join("")||'<li class="muted">Chưa có.</li>'}</ul></div></div>`;
+};
+const stat=(l,v,to)=>`<a class="card stat" data-go="${to}" style="color:inherit;text-decoration:none"><div class="l">${l}</div><div class="v">${v}</div></a>`;
+
+V["ho-so"]=()=>{
+  const u=DB.users.find(x=>x.id===me().id), pr=DB.profile[u.id]||{quals:[],certs:[],pubs:[]};
+  const certs=DB.courses.filter(c=>c.certs[u.id]);
+  return ph("Hồ sơ cá nhân","Lý lịch khoa học điện tử")+`<div class="stack">
+   <div class="card"><h2>Thông tin chung</h2><div class="grid g4">
+     ${[["Họ và tên",u.name],["Email",u.email],["Học hàm, học vị",u.title||""],["Khoa / Phòng",u.dep]].map(([l,v])=>`<label><span class="small muted">${l}</span><input class="in" value="${esc(v)}"></label>`).join("")}</div>
+     <p><button class="btn p" data-x="save-profile">Lưu thông tin</button></p></div>
+   <div class="card"><h2>Bằng cấp</h2><div class="tw"><table><tr><th>Bằng</th><th>Chuyên ngành</th><th>Nơi đào tạo</th><th>Năm</th></tr>${pr.quals.map(q=>`<tr>${q.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div></div>
+   <div class="card"><h2>Chứng chỉ</h2><div class="tw"><table><tr><th>Tên</th><th>Nơi cấp</th><th>Hết hạn</th></tr>${pr.certs.map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${fd(c[2])} ${c[2]-new Date()<60*864e5?pill("Sắp hết hạn","PENDING"):""}</td></tr>`).join("")||'<tr><td colspan="3" class="muted">Chưa có.</td></tr>'}</table></div></div>
+   <div class="card"><h2>Giấy chứng nhận khoá học</h2><ul class="list">${certs.map(c=>`<li><a data-x="cert" data-id="${c.id}">${esc(c.title)}</a><span class="code small">${c.certs[u.id]}</span></li>`).join("")||'<li class="muted">Chưa có.</li>'}</ul></div></div>`;
+};
+
+V["khoa-hoc"]=()=>{
+  if(sel)return courseDetail(DB.courses.find(c=>c.id===sel));
+  return ph("Khoá học, hội nghị, hội thảo","",isStaff()?exportBtn+`<button class="btn p" data-x="new-course">+ Tạo mới</button>`:"")+`<div class="tw"><table><tr><th>Mã</th><th>Tên</th><th>Loại</th><th>Thời gian</th><th>Giảng viên</th><th>Trạng thái</th><th>${isStaff()?"Chờ duyệt":"Đăng ký của tôi"}</th></tr>
+   ${DB.courses.map(c=>{const e=c.enroll.find(x=>x.u===me().id);return `<tr><td>${c.code}</td><td><a data-go="khoa-hoc" data-id="${c.id}">${esc(c.title)}</a></td><td>${c.type}</td><td style="white-space:nowrap">${fd(c.start)} – ${fd(c.end)}</td><td>${uname(c.lecturer)}</td><td>${pill(CSTAT[c.status],c.status)}</td><td>${isStaff()?(c.enroll.filter(x=>x.s==="PENDING").length||""):e?pill(ESTAT[e.s],e.s):""}</td></tr>`}).join("")}</table></div>`;
+};
+function eligible(c,uid){const e=c.enroll.find(x=>x.u===uid);if(e?.s!=="APPROVED")return false;const att=c.sessions.filter(s=>s.present.includes(uid)).length;const okAtt=!c.sessions.length||att/c.sessions.length>=.8;const okQ=!c.quiz||(c.quiz.subs[uid]??-1)>=c.quiz.pass;return okAtt&&okQ}
+function courseDetail(c){
+  const m=canManageCourse(c), e=c.enroll.find(x=>x.u===me().id), ok=m||e?.s==="APPROVED";
+  if(quizRun&&quizRun.c===c.id)return quizView(c);
+  return ph(c.title,`${c.code} · ${c.type} · ${fd(c.start)} – ${fd(c.end)} · ${c.loc}`,`<button class="btn" data-go="khoa-hoc">← Danh sách</button>${m?exportBtn:""}`)+`<div class="split"><div class="stack">
+   <div class="card"><p>${pill(CSTAT[c.status],c.status)} <span class="pill gray">${c.hours} tiết</span></p><p class="muted">Giảng viên phụ trách: <b style="color:var(--fg)">${uname(c.lecturer)}</b></p><p>${esc(c.desc)}</p></div>
+   <div class="card"><h2>Tài liệu khoá học</h2>${ok?`<ul class="list">${c.files.map(f=>`<li><a data-x="file">${esc(f)}</a><button class="btn sm" data-x="file">Tải về</button></li>`).join("")||'<li class="muted">Chưa có.</li>'}</ul>`:'<p class="muted">Tài liệu chỉ dành cho học viên đã được duyệt.</p>'}</div>
+   <div class="card"><h2>Lịch học và điểm danh</h2>${c.sessions.length?`<div class="tw"><table><tr><th>Buổi</th><th>Ngày</th>${m?"<th>Mã điểm danh</th><th>Có mặt</th>":"<th>Điểm danh</th>"}</tr>${c.sessions.map(s=>`<tr><td>${esc(s.title)}</td><td>${fd(s.at)}</td>${m?`<td class="code">${s.code}</td><td>${s.present.length}</td>`:`<td>${s.present.includes(me().id)?pill("Có mặt","APPROVED"):"—"}</td>`}</tr>`).join("")}</table></div>`:'<p class="muted">Chưa có lịch.</p>'}
+     ${e?.s==="APPROVED"&&c.sessions.length?`<form data-f="checkin" style="display:flex;gap:8px;margin-top:12px"><input class="in code" name="code" placeholder="Nhập mã điểm danh (thử IMPL0002)" style="text-transform:uppercase"><button class="btn p">Có mặt</button></form>`:""}</div>
+   <div class="card"><h2>Bài kiểm tra</h2>${c.quiz?`<ul class="list"><li><span>${esc(c.quiz.title)} · ${c.quiz.qs.length} câu · ${c.quiz.min} phút · đạt từ ${c.quiz.pass}/10</span>${m?`<span class="muted">${Object.keys(c.quiz.subs).length} bài nộp</span>`:e?.s==="APPROVED"?(c.quiz.subs[me().id]!=null?pill("Điểm "+c.quiz.subs[me().id]+"/10",c.quiz.subs[me().id]>=c.quiz.pass?"APPROVED":"REJECTED"):`<button class="btn p sm" data-x="quiz" data-id="${c.id}">Làm bài</button>`):""}</li></ul>`:'<p class="muted">Chưa có bài kiểm tra.</p>'}</div>
+  </div><div class="stack">
+   ${m?`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Học viên (${c.enroll.length})</h2><button class="btn sm" data-x="approve-all" data-id="${c.id}">Duyệt tất cả</button></div><ul class="list">${c.enroll.map(x=>{const att=c.sessions.filter(s=>s.present.includes(x.u)).length;return `<li style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between"><b>${uname(x.u)}</b>${pill(ESTAT[x.s],x.s)}</div><span class="small muted">Có mặt ${att}/${c.sessions.length}${c.quiz?` · Điểm: ${c.quiz.subs[x.u]??"—"}`:""}${c.certs[x.u]?" · Đã cấp GCN":eligible(c,x.u)?" · Đủ điều kiện GCN":""}</span>${x.s==="PENDING"?`<span style="display:flex;gap:6px;margin-top:4px"><button class="btn p sm" data-x="enroll-ok" data-id="${c.id}" data-u="${x.u}">Duyệt</button><button class="btn sm" data-x="enroll-no" data-id="${c.id}" data-u="${x.u}">Từ chối</button></span>`:""}</li>`}).join("")||'<li class="muted">Chưa có đăng ký.</li>'}</ul>
+     <p><button class="btn p" style="width:100%;justify-content:center" data-x="issue" data-id="${c.id}">Cấp giấy chứng nhận cho người đủ điều kiện</button></p><p class="small muted">Điều kiện: được duyệt, có mặt từ 80% số buổi, đạt bài kiểm tra.</p></div>`
+   :`<div class="card"><h2>Đăng ký tham gia</h2>${e?`<p>Trạng thái: ${pill(ESTAT[e.s],e.s)}</p>${c.certs[me().id]?`<button class="btn p" data-x="cert" data-id="${c.id}">Xem giấy chứng nhận</button>`:""}`:c.status==="OPEN"?`<button class="btn p" data-x="enroll" data-id="${c.id}">Đăng ký</button>`:'<p class="muted">Khoá học không mở đăng ký.</p>'}</div>`}
+  </div></div>`;
+}
+function quizView(c){
+  const q=c.quiz, left=Math.max(0,quizRun.deadline-Date.now()), mm=String(Math.floor(left/6e4)).padStart(2,"0"), ss=String(Math.floor(left%6e4/1e3)).padStart(2,"0");
+  return ph(q.title,c.title)+`<div class="timer" id="timer">Thời gian còn lại: ${mm}:${ss}</div><form data-f="quiz" class="stack">${q.qs.map((x,i)=>`<div class="card"><b>Câu ${i+1}. ${esc(x[0])}</b>${x[1].map((o,k)=>`<label class="opt"><input type="radio" name="q${i}" value="${k}"> ${String.fromCharCode(65+k)}. ${esc(o)}</label>`).join("")}</div>`).join("")}<div><button class="btn p">Nộp bài</button></div></form>`;
+}
+function submitQuiz(form){
+  const c=DB.courses.find(x=>x.id===quizRun.c);let right=0;c.quiz.qs.forEach((x,i)=>{const v=form?.querySelector(`input[name=q${i}]:checked`);if(v&&+v.value===x[2])right++});
+  const score=Math.round(right/c.quiz.qs.length*100)/10;c.quiz.subs[me().id]=score;quizRun=null;clearInterval(timerId);go("khoa-hoc",c.id,`Đã nộp bài. Điểm: ${score}/10`);
+}
+
+V["de-tai"]=()=>{
+  if(sel)return projectDetail(DB.projects.find(p=>p.id===sel));
+  const list=DB.projects.filter(p=>canSeeProject(p)||(p.status==="COMPLETED"&&p.pub));
+  return ph("Đề tài nghiên cứu khoa học","",(isStaff()?exportBtn:"")+(role!=="learner"?`<button class="btn p" data-x="new-project">+ Đăng ký đề tài</button>`:""))+`<div class="tw"><table><tr><th>Mã</th><th>Tên đề tài</th><th>Cấp</th><th>Chủ nhiệm</th><th>Tiến độ</th><th>Trạng thái</th></tr>
+  ${list.map(p=>{const done=p.ms.filter(m=>m.done).length,late=p.ms.some(m=>!m.done&&m.due<new Date());return `<tr><td>${p.code}</td><td><a data-go="de-tai" data-id="${p.id}">${esc(p.title)}</a></td><td style="white-space:nowrap">${p.level}</td><td style="white-space:nowrap">${uname(p.leader)}</td><td style="${late?"color:var(--bad)":""}">${p.ms.length?`${done}/${p.ms.length}${late?" (trễ)":""}`:"—"}</td><td>${pill(PSTAT[p.status],p.status)}</td></tr>`}).join("")}</table></div>`;
+};
+function projectDetail(p){
+  const steps=["REGISTERED","REVIEWING","APPROVED","ACCEPTANCE","COMPLETED"], idx=steps.indexOf(p.status);
+  const work=isStaff()||p.leader===me()?.id;
+  const acts=TRANS.filter(t=>t[0]===p.status&&(isStaff()||(t[3]==="leader"&&p.leader===me()?.id)));
+  return ph(p.title,`${p.code} · ${p.level} · Chủ nhiệm: ${uname(p.leader)}`,`<button class="btn" data-go="de-tai">← Danh sách</button>`)+
+  `<div class="card" style="margin-bottom:16px"><div class="steps">${steps.map((s,i)=>`<span class="${p.status==="REJECTED"?"":i<idx?"done":i===idx?"cur":""}">${i+1}. ${PSTAT[s]}</span>`).join("")}${p.status==="REJECTED"?pill("Không được duyệt","REJECTED"):""}</div></div>
+  <div class="split"><div class="stack">
+   <div class="card"><p>${pill(PSTAT[p.status],p.status)} <span class="pill gray">${esc(p.field)}</span></p><p class="muted">Thời gian: ${fd(p.start)} – ${fd(p.end)} · Kinh phí: ${p.budget?p.budget.toLocaleString("vi-VN")+" đ":"—"}</p>${p.result?`<p><b>Kết quả:</b> ${esc(p.result)}</p>`:""}</div>
+   <div class="card"><h2>Mốc tiến độ</h2>${p.ms.length?`<div class="tw"><table><tr><th>Nội dung</th><th>Hạn</th><th>Trạng thái</th>${work?"<th></th>":""}</tr>${p.ms.map((m,i)=>`<tr><td>${esc(m.t)}</td><td>${fd(m.due)}</td><td>${m.done?pill("Xong "+fd(m.done),"APPROVED"):m.due<new Date()?pill("Quá hạn","REJECTED"):pill("Đang làm","PENDING")}</td>${work?`<td><button class="btn sm" data-x="ms" data-id="${p.id}" data-i="${i}">${m.done?"Mở lại":"Hoàn thành"}</button></td>`:""}</tr>`).join("")}</table></div>`:'<p class="muted">Chưa có mốc tiến độ.</p>'}
+    ${work?`<form data-f="ms" data-id="${p.id}" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><input class="in" name="t" placeholder="Nội dung mốc" style="flex:2 1 200px" required><input class="in" type="date" name="due" style="flex:1 1 140px" required><button class="btn">+ Thêm mốc</button></form>`:""}</div>
+   <div class="card"><h2>Hồ sơ, tài liệu</h2><ul class="list">${p.files.map(f=>`<li><a data-x="file">${esc(f)}</a><button class="btn sm" data-x="file">Tải về</button></li>`).join("")||'<li class="muted">Chưa có.</li>'}</ul></div>
+  </div><div class="stack">
+   ${acts.length?`<div class="card"><h2>Xử lý hồ sơ</h2><textarea class="in" id="note" rows="2" placeholder="${p.status==="ACCEPTANCE"?"Kết quả, xếp loại nghiệm thu":"Ghi chú (không bắt buộc)"}"></textarea><div class="stack" style="gap:8px;margin-top:8px">${acts.map(t=>`<button class="btn ${t[1]==="REJECTED"?"d":"p"}" style="justify-content:center" data-x="trans" data-id="${p.id}" data-to="${t[1]}">${t[2]}</button>`).join("")}</div></div>`:""}
+   <div class="card"><h2>Thành viên</h2><ul class="list"><li><b>${uname(p.leader)}</b><span class="muted">Chủ nhiệm</span></li>${p.members.map(m=>`<li>${uname(m[0])}<span class="muted">${m[1]}</span></li>`).join("")}</ul></div>
+   <div class="card"><h2>Lịch sử xử lý</h2><ul class="list">${[...p.hist].reverse().map(h=>`<li style="flex-direction:column;gap:0"><b>${h[0]}</b><span class="small muted">${h[1]} · ${fd(h[2])}${h[3]?" · "+esc(h[3]):""}</span></li>`).join("")}</ul></div>
+  </div></div>`;
+}
+
+V["tai-lieu"]=()=>{
+  const list=DB.docs.filter(x=>x.min==="all"||isStaff());
+  return ph("Tài liệu hợp tác quốc tế","Thoả thuận, công văn, biểu mẫu, báo cáo",isStaff()?exportBtn+`<button class="btn p" data-x="new-doc">+ Thêm tài liệu</button>`:"")+`<div class="tw"><table><tr><th>Tiêu đề</th><th>Loại</th><th>Số hiệu</th><th>Đối tác</th><th>Ngày</th></tr>${list.map(x=>`<tr><td><a data-x="file">${esc(x.title)}</a> ${x.pub?pill("Công khai","APPROVED"):""}${x.min==="staff"?' <span class="pill gray">Chỉ cán bộ phòng</span>':""}</td><td>${x.cat}</td><td>${x.no}</td><td>${esc(x.partner)}</td><td>${fd(x.date)}</td></tr>`).join("")}</table></div>
+  ${!isStaff()?'<p class="small muted" style="margin-top:10px">Một số văn bản chỉ cán bộ phòng mới xem được, nên không hiện ở đây.</p>':""}`;
+};
+
+V["tim-kiem"]=()=>{
+  const q=(sel||"").trim().toLowerCase(); let hits=[];
+  if(q){
+    DB.courses.forEach(c=>{if((c.title+c.code+c.loc+c.desc).toLowerCase().includes(q))hits.push([c.type,c.title,c.code,"khoa-hoc",c.id])});
+    DB.projects.filter(p=>canSeeProject(p)||p.pub).forEach(p=>{if((p.title+p.code+p.field+uname(p.leader)).toLowerCase().includes(q))hits.push(["Đề tài NCKH",p.title,p.code+" · "+uname(p.leader),"de-tai",p.id])});
+    DB.docs.filter(x=>x.min==="all"||isStaff()).forEach(x=>{if((x.title+x.no+x.partner+x.sum).toLowerCase().includes(q))hits.push([x.cat,x.title,x.partner,"tai-lieu",null])});
+    if(isStaff())DB.users.forEach(u=>{if((u.name+u.email+u.dep).toLowerCase().includes(q))hits.push(["Người dùng",u.name,u.email+" · "+u.dep,"nguoi-dung",null])});
+  }
+  return ph("Tìm kiếm nâng cao","Một ô tìm cho khoá học, đề tài, tài liệu HTQT và người dùng")+`<form data-f="search" class="filters"><input class="in" name="q" value="${esc(sel||"")}" placeholder="Thử: implant, chỉnh nha, Osaka..."><select class="in" style="flex:0 1 180px"><option>Tất cả loại</option><option>Khoá học</option><option>Đề tài</option><option>Tài liệu</option></select><input class="in" type="date" style="flex:0 1 150px"><button class="btn p">Tìm</button></form>
+   ${q?`<p class="small">${hits.length} kết quả ${hits.length?`<button class="btn sm" data-x="export">Xuất Excel</button>`:""}</p><div class="card" style="padding:0 18px"><ul class="list">${hits.map(h=>`<li style="flex-direction:column;gap:2px"><span><span class="pill">${h[0]}</span> <a data-go="${h[3]}" ${h[4]?`data-id="${h[4]}"`:""}>${esc(h[1])}</a></span><span class="small muted">${esc(h[2])}</span></li>`).join("")||'<li class="muted">Không tìm thấy.</li>'}</ul></div>`:'<div class="card muted">Nhập từ khoá để bắt đầu.</div>'}`;
+};
+
+V["nguoi-dung"]=()=>ph("Quản lý người dùng","Duyệt đăng ký, cấp tài khoản, phân quyền",exportBtn)+`<div class="tw"><table><tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Khoa/Phòng</th><th>Trạng thái</th><th></th></tr>${DB.users.map(u=>`<tr><td>${esc(u.name)}</td><td>${u.email}</td><td>${u.role}</td><td>${esc(u.dep)}</td><td>${pill({ACTIVE:"Hoạt động",PENDING:"Chờ duyệt",LOCKED:"Đã khoá"}[u.status],u.status==="LOCKED"?"REJECTED":u.status)}</td><td>${u.id===me().id?"":`<button class="btn sm ${u.status==="PENDING"?"p":""}" data-x="ustatus" data-u="${u.id}">${u.status==="PENDING"?"Duyệt":u.status==="ACTIVE"?"Khoá":"Mở khoá"}</button>`}</td></tr>`).join("")}</table></div>`;
+
+V["bao-cao"]=()=>{
+  const bars=(t,data)=>{const max=Math.max(1,...data.map(x=>x[1]));return `<div class="card"><h2>${t}</h2><ul class="list bars">${data.map(([l,v])=>`<li><span class="muted small">${l}</span><span class="bar"><i style="width:${v/max*100}%"></i></span><b style="text-align:right">${v}</b></li>`).join("")}</ul></div>`};
+  const cnt=(arr,f,labels)=>labels.map(l=>[l,arr.filter(x=>f(x)===l).length]);
+  return ph("Báo cáo thống kê năm "+new Date().getFullYear(),"",exportBtn)+`<div class="grid g4">${[["Khoá học, hội thảo",DB.courses.length],["Lượt học viên",DB.courses.reduce((a,c)=>a+c.enroll.filter(e=>e.s==="APPROVED").length,0)],["Giấy chứng nhận",DB.courses.reduce((a,c)=>a+Object.keys(c.certs).length,0)],["Đề tài NCKH",DB.projects.length],["Văn bản HTQT",DB.docs.length]].map(([l,v])=>`<div class="card stat"><div class="l">${l}</div><div class="v">${v}</div></div>`).join("")}</div>
+   <div class="grid g2" style="margin-top:16px">${bars("Khoá học theo loại",cnt(DB.courses,c=>c.type,["Khoá đào tạo","Hội nghị","Hội thảo"]))}${bars("Đề tài theo trạng thái",Object.keys(PSTAT).map(k=>[PSTAT[k],DB.projects.filter(p=>p.status===k).length]))}${bars("Đề tài theo cấp",cnt(DB.projects,p=>p.level,["Cấp cơ sở","Cấp Bộ","Cấp Nhà nước"]))}</div>`;
+};
+
+V["chung-nhan"]=()=>{const c=DB.courses.find(x=>x.id===sel),u=me();return ph("Giấy chứng nhận","",`<button class="btn" data-go="khoa-hoc" data-id="${c.id}">← Quay lại</button>`)+`<div class="cert"><div class="small" style="letter-spacing:.08em">BỘ Y TẾ</div><b>BỆNH VIỆN RĂNG HÀM MẶT TRUNG ƯƠNG HÀ NỘI</b><div class="t">Giấy chứng nhận</div><p>Chứng nhận Ông/Bà</p><p style="font-size:22px;font-weight:600">${esc(u.name)}</p><p>Đã hoàn thành ${c.type.toLowerCase()}</p><p style="font-size:18px;font-weight:600">“${esc(c.title)}”</p><p class="small">Từ ${fd(c.start)} đến ${fd(c.end)} · ${c.hours} tiết</p><div style="display:flex;justify-content:space-between;margin-top:30px" class="small"><span>Số: <span class="code">${c.certs[u.id]}</span></span><span>Hà Nội, ngày ${fd(new Date())}</span></div></div>`};
+
+function publicPage(){
+  return `<div class="pub-head"><div><small>Bệnh viện Răng Hàm Mặt Trung ương Hà Nội</small><b>Phòng Đào tạo – QL NCKH &amp; Hợp tác quốc tế</b></div><button class="btn p" data-x="login">Đăng nhập</button></div>
+  <div class="content" style="margin:0 auto"><div class="stack">
+   <div class="hero"><h1>Đào tạo · Nghiên cứu khoa học · Hợp tác quốc tế</h1><p>Lịch đào tạo và hội thảo, đề tài đã công bố, thông tin hợp tác quốc tế và biểu mẫu của phòng.</p><button class="btn" data-x="login">Đăng ký / Đăng nhập</button></div>
+   <h2 style="margin:8px 0 0">Khoá đào tạo, hội nghị, hội thảo</h2><div class="grid g2">${DB.courses.map(c=>`<div class="card"><p style="margin:0 0 6px">${pill(c.type)} ${pill(CSTAT[c.status],c.status)}</p><b>${esc(c.title)}</b><div class="small muted">${fd(c.start)} – ${fd(c.end)} · ${esc(c.loc)}</div></div>`).join("")}</div>
+   <h2 style="margin:8px 0 0">Đề tài đã công bố</h2><div class="tw"><table><tr><th>Mã</th><th>Tên đề tài</th><th>Chủ nhiệm</th><th>Kết quả</th></tr>${DB.projects.filter(p=>p.pub).map(p=>`<tr><td>${p.code}</td><td>${esc(p.title)}</td><td>${uname(p.leader)}</td><td>${esc(p.result)}</td></tr>`).join("")}</table></div>
+   <h2 style="margin:8px 0 0">Hợp tác quốc tế và biểu mẫu</h2><div class="card" style="padding:0 18px"><ul class="list">${DB.docs.filter(x=>x.pub).map(x=>`<li><span>${pill(x.cat)} ${esc(x.title)}</span><button class="btn sm" data-x="file">Tải về</button></li>`).join("")}</ul></div>
+  </div></div>`;
+}
+
+function render(){
+  clearInterval(timerId);
+  if(role==="guest"){$("#app").innerHTML=publicPage();return}
+  $("#app").innerHTML=`<div class="shell">${nav()}<div class="main"><div class="top"><span>Thông báo <span class="pill bad">2</span></span><span><b style="color:var(--fg)">${me().name}</b> · ${me().label}</span></div><div class="content">${(V[view]||V["tong-quan"])()}</div></div></div>`;
+  if(quizRun){timerId=setInterval(()=>{const left=quizRun.deadline-Date.now();if(left<=0){submitQuiz(document.querySelector('form[data-f="quiz"]'));return}const t=$("#timer");if(t)t.textContent=`Thời gian còn lại: ${String(Math.floor(left/6e4)).padStart(2,"0")}:${String(Math.floor(left%6e4/1e3)).padStart(2,"0")}`},1000)}
+}
+
+document.addEventListener("click",ev=>{
+  const g=ev.target.closest("[data-go]"); if(g){ev.preventDefault();quizRun=null;go(g.dataset.go,g.dataset.id?+g.dataset.id:null);return}
+  const b=ev.target.closest("[data-x]"); if(!b)return; ev.preventDefault();
+  const id=+b.dataset.id, x=b.dataset.x, c=DB.courses.find(k=>k.id===id), p=DB.projects.find(k=>k.id===id);
+  const demo=m=>act(()=>{},m);
+  switch(x){
+    case "export":return demo("Bản thật sẽ tải về tệp Excel ở bước này.");
+    case "file":return demo("Bản thật sẽ mở xem trước hoặc tải tệp, sau khi kiểm tra quyền.");
+    case "save-profile":return demo("Đã lưu thông tin.");
+    case "new-course":case "new-project":case "new-doc":return demo("Bản thật có biểu mẫu nhập đầy đủ và tải tệp đính kèm ở bước này.");
+    case "login":$("#role").value="learner";role="learner";return go("tong-quan");
+    case "enroll":return act(()=>c.enroll.push({u:me().id,s:"PENDING"}),"Đã gửi đăng ký, vui lòng chờ phòng duyệt. Đổi sang vai trò Cán bộ phòng để duyệt.");
+    case "enroll-ok":case "enroll-no":return act(()=>{c.enroll.find(e=>e.u===+b.dataset.u).s=x==="enroll-ok"?"APPROVED":"REJECTED"},"Đã cập nhật đăng ký.");
+    case "approve-all":{let n=0;c.enroll.forEach(e=>{if(e.s==="PENDING"){e.s="APPROVED";n++}});return act(()=>{},`Đã duyệt ${n} đăng ký.`)}
+    case "issue":{const y=new Date().getFullYear();let n=0;c.enroll.forEach(e=>{if(!c.certs[e.u]&&eligible(c,e.u)){c.certs[e.u]=`RHM-${y}-${c.id}-${String(Object.keys(c.certs).length+1).padStart(3,"0")}`;n++}});return act(()=>{},n?`Đã cấp ${n} giấy chứng nhận.`:"Chưa có học viên mới đủ điều kiện.",!n)}
+    case "cert":return go("chung-nhan",id);
+    case "quiz":quizRun={c:id,deadline:Date.now()+c.quiz.min*6e4};return render();
+    case "ms":return act(()=>{const m=p.ms[+b.dataset.i];m.done=m.done?null:new Date()},"Đã cập nhật mốc tiến độ.");
+    case "trans":{const to=b.dataset.to,note=$("#note")?.value.trim();return act(()=>{p.status=to;if(to==="COMPLETED"&&note)p.result=note;p.hist.push([PSTAT[to],me().name,new Date(),note])},"Đã chuyển sang: "+PSTAT[to])}
+    case "ustatus":return act(()=>{const u=DB.users.find(k=>k.id===+b.dataset.u);u.status=u.status==="ACTIVE"?"LOCKED":"ACTIVE"},"Đã cập nhật trạng thái tài khoản.");
+  }
+});
+document.addEventListener("submit",ev=>{
+  ev.preventDefault(); const f=ev.target, k=f.dataset.f;
+  if(k==="search"){sel=f.q.value;flash=null;return render()}
+  if(k==="quiz")return submitQuiz(f);
+  if(k==="checkin"){const c=DB.courses.find(x=>x.id===sel),code=f.code.value.trim().toUpperCase(),s=c.sessions.find(x=>x.code===code);
+    if(!s)return act(()=>{},"Mã điểm danh không đúng.",true);
+    return act(()=>{if(!s.present.includes(me().id))s.present.push(me().id)},`Điểm danh thành công: ${s.title}.`)}
+  if(k==="ms"){const p=DB.projects.find(x=>x.id===+f.dataset.id);return act(()=>p.ms.push({t:f.t.value,due:new Date(f.due.value),done:null}),"Đã thêm mốc tiến độ.")}
+});
+$("#role").addEventListener("change",e=>{role=e.target.value;quizRun=null;sel=null;flash=null;view="tong-quan";render()});
+const h=location.hash.slice(1); if(V[h]&&h!=="chung-nhan")view=h;
+render();
+</script>
