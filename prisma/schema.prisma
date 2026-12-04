@@ -1,0 +1,398 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN     // Quản trị hệ thống
+  STAFF     // Cán bộ phòng ĐT-QLNCKH&HTQT
+  LECTURER  // Giảng viên / Chủ nhiệm đề tài
+  LEARNER   // Học viên / Hội thảo viên
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  LOCKED
+}
+
+model Department {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  users User[]
+}
+
+model User {
+  id           Int         @id @default(autoincrement())
+  email        String      @unique
+  passwordHash String
+  fullName     String
+  phone        String?
+  role         Role        @default(LEARNER)
+  status       UserStatus  @default(PENDING)
+  isExternal   Boolean     @default(false)
+  departmentId Int?
+  department   Department? @relation(fields: [departmentId], references: [id])
+  failedLogins Int         @default(0)
+  lockedUntil  DateTime?
+  lastLoginAt  DateTime?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  profile        Profile?
+  qualifications Qualification[]
+  certificates   Certificate[]
+  workHistory    WorkHistory[]
+  publications   Publication[]
+  coursesTaught  Course[]           @relation("CourseLecturer")
+  enrollments    Enrollment[]
+  attendances    Attendance[]
+  submissions    Submission[]
+  courseCerts    CourseCertificate[]
+  projectsLed    ResearchProject[]  @relation("ProjectLeader")
+  projectRoles   ProjectMember[]
+  files          FileAsset[]
+  notifications  Notification[]
+  auditLogs      AuditLog[]
+}
+
+model Profile {
+  userId      Int       @id
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gender      String?
+  birthDate   DateTime?
+  title       String?   // Học hàm, học vị: TS.BS, ThS.BS...
+  position    String?   // Chức vụ
+  specialty   String?   // Chuyên ngành
+  address     String?
+  bio         String?
+  orcid       String?
+}
+
+model Qualification {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  degree    String   // Bác sĩ, Thạc sĩ, Tiến sĩ, CKI, CKII...
+  major     String
+  school    String
+  year      Int?
+  createdAt DateTime @default(now())
+}
+
+model Certificate {
+  id         Int        @id @default(autoincrement())
+  userId     Int
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  issuer     String?
+  number     String?
+  issuedAt   DateTime?
+  expiresAt  DateTime?
+  fileId     Int?
+  file       FileAsset? @relation(fields: [fileId], references: [id])
+  createdAt  DateTime   @default(now())
+}
+
+model WorkHistory {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String   // CONG_TAC | DAO_TAO | HTQT (đoàn ra/đoàn vào, học tập nước ngoài)
+  fromYear  Int?
+  toYear    Int?
+  place     String
+  content   String
+}
+
+model Publication {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  journal   String?
+  year      Int?
+  authors   String?
+  url       String?
+}
+
+enum CourseType {
+  COURSE      // Khoá đào tạo
+  CONFERENCE  // Hội nghị
+  WORKSHOP    // Hội thảo
+}
+
+enum CourseStatus {
+  DRAFT
+  OPEN
+  ONGOING
+  FINISHED
+  CANCELLED
+}
+
+model Course {
+  id            Int          @id @default(autoincrement())
+  code          String       @unique
+  title         String
+  type          CourseType   @default(COURSE)
+  status        CourseStatus @default(DRAFT)
+  description   String?
+  location      String?
+  startDate     DateTime
+  endDate       DateTime
+  capacity      Int?
+  creditHours   Float?       // Số tiết / giờ CME
+  isPublic      Boolean      @default(false)
+  lecturerId    Int?
+  lecturer      User?        @relation("CourseLecturer", fields: [lecturerId], references: [id])
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  sessions      CourseSession[]
+  enrollments   Enrollment[]
+  quizzes       Quiz[]
+  certificates  CourseCertificate[]
+  files         FileAsset[]
+}
+
+model CourseSession {
+  id          Int          @id @default(autoincrement())
+  courseId    Int
+  course      Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title       String
+  startsAt    DateTime
+  endsAt      DateTime
+  checkinCode String       @unique
+  attendances Attendance[]
+}
+
+enum EnrollmentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Enrollment {
+  id        Int              @id @default(autoincrement())
+  courseId  Int
+  course    Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  userId    Int
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status    EnrollmentStatus @default(PENDING)
+  createdAt DateTime         @default(now())
+
+  @@unique([courseId, userId])
+}
+
+model Attendance {
+  id        Int           @id @default(autoincrement())
+  sessionId Int
+  session   CourseSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  userId    Int
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  checkedAt DateTime      @default(now())
+
+  @@unique([sessionId, userId])
+}
+
+model Quiz {
+  id           Int        @id @default(autoincrement())
+  courseId     Int
+  course       Course     @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title        String
+  durationMin  Int        @default(30)
+  passScore    Float      @default(5)   // thang 10
+  opensAt      DateTime?
+  closesAt     DateTime?
+  shuffle      Boolean    @default(true)
+  published    Boolean    @default(false)
+  questions    Question[]
+  submissions  Submission[]
+}
+
+model Question {
+  id       Int      @id @default(autoincrement())
+  quizId   Int
+  quiz     Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  content  String
+  options  String[] // các phương án
+  correct  Int      // chỉ số phương án đúng
+  order    Int      @default(0)
+}
+
+model Submission {
+  id          Int       @id @default(autoincrement())
+  quizId      Int
+  quiz        Quiz      @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  userId      Int
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  startedAt   DateTime  @default(now())
+  submittedAt DateTime?
+  answers     Json?     // { questionId: optionIndex }
+  score       Float?
+
+  @@unique([quizId, userId])
+}
+
+model CourseCertificate {
+  id        Int      @id @default(autoincrement())
+  courseId  Int
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  number    String   @unique
+  issuedAt  DateTime @default(now())
+
+  @@unique([courseId, userId])
+}
+
+enum ProjectLevel {
+  BASE      // Cấp cơ sở
+  MINISTRY  // Cấp Bộ
+  STATE     // Cấp Nhà nước
+  INTL      // Hợp tác quốc tế
+}
+
+enum ProjectStatus {
+  REGISTERED   // Đăng ký
+  REVIEWING    // Xét duyệt
+  APPROVED     // Được phê duyệt / đang thực hiện
+  ACCEPTANCE   // Đang nghiệm thu
+  COMPLETED    // Đã nghiệm thu
+  REJECTED     // Không duyệt
+}
+
+model ResearchProject {
+  id           Int             @id @default(autoincrement())
+  code         String          @unique
+  title        String
+  level        ProjectLevel    @default(BASE)
+  status       ProjectStatus   @default(REGISTERED)
+  field        String?
+  summary      String?
+  objectives   String?
+  budget       Decimal?        @db.Decimal(14, 0)
+  startDate    DateTime?
+  endDate      DateTime?
+  result       String?         // Kết quả nghiệm thu / xếp loại
+  isPublic     Boolean         @default(false)
+  leaderId     Int
+  leader       User            @relation("ProjectLeader", fields: [leaderId], references: [id])
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  members      ProjectMember[]
+  milestones   Milestone[]
+  history      ProjectEvent[]
+  files        FileAsset[]
+}
+
+model ProjectMember {
+  id        Int             @id @default(autoincrement())
+  projectId Int
+  project   ResearchProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId    Int
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      String          @default("Thành viên")
+
+  @@unique([projectId, userId])
+}
+
+model Milestone {
+  id        Int             @id @default(autoincrement())
+  projectId Int
+  project   ResearchProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title     String
+  dueDate   DateTime
+  doneAt    DateTime?
+  note      String?
+}
+
+model ProjectEvent {
+  id        Int             @id @default(autoincrement())
+  projectId Int
+  project   ResearchProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  fromStatus ProjectStatus?
+  toStatus  ProjectStatus
+  note      String?
+  actorName String
+  createdAt DateTime        @default(now())
+}
+
+enum DocCategory {
+  AGREEMENT   // Thoả thuận hợp tác
+  OFFICIAL    // Công văn
+  FORM        // Biểu mẫu
+  REPORT      // Báo cáo
+  OTHER
+}
+
+model Partner {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  country   String
+  website   String?
+  note      String?
+  documents IntlDocument[]
+}
+
+model IntlDocument {
+  id         Int          @id @default(autoincrement())
+  title      String
+  number     String?
+  category   DocCategory  @default(OTHER)
+  issuedAt   DateTime?
+  summary    String?
+  minRole    Role         @default(LEARNER) // vai trò tối thiểu được xem
+  isPublic   Boolean      @default(false)
+  partnerId  Int?
+  partner    Partner?     @relation(fields: [partnerId], references: [id])
+  createdAt  DateTime     @default(now())
+  files      FileAsset[]
+}
+
+model FileAsset {
+  id          Int              @id @default(autoincrement())
+  originalName String
+  storedName  String           @unique
+  mimeType    String
+  size        Int
+  uploaderId  Int
+  uploader    User             @relation(fields: [uploaderId], references: [id])
+  courseId    Int?
+  course      Course?          @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  projectId   Int?
+  project     ResearchProject? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  documentId  Int?
+  document    IntlDocument?    @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  createdAt   DateTime         @default(now())
+  certificates Certificate[]
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  message   String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  entityId  String?
+  detail    String?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
