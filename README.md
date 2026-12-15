@@ -37,6 +37,16 @@ npm run dev                   # mở http://localhost:3000
 
 Tài khoản mẫu (mật khẩu chung `Matkhau@123`): `admin@rhm.vn` (quản trị), `canbo@rhm.vn` (cán bộ phòng), `gv.lan@rhm.vn` (giảng viên), `hocvien1@gmail.com` (học viên). **Không chạy seed trên máy chủ thật.**
 
+## Đưa lên internet nhanh (Render, miễn phí để chạy thử)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/thang198587/chidaotuyenrhm)
+
+1. Bấm nút trên, đăng nhập Render bằng tài khoản GitHub.
+2. Render đọc `render.yaml` và tạo sẵn ứng dụng web + CSDL PostgreSQL. Nhập **ADMIN_EMAIL** và **ADMIN_PASSWORD** (≥ 8 ký tự) cho tài khoản quản trị đầu tiên, bấm **Apply**.
+3. Chờ 5–10 phút để build. Link công khai có dạng `https://qltt-rhm.onrender.com` (xem ở trang dịch vụ `qltt-rhm`). Đăng nhập bằng email/mật khẩu vừa nhập, rồi thêm người dùng khác ở mục **Người dùng**.
+
+Giới hạn gói miễn phí: ứng dụng ngủ sau 15 phút không ai truy cập (lần mở sau chờ khoảng 1 phút); CSDL miễn phí hết hạn sau 30 ngày (nâng lên gói trả phí để giữ dữ liệu); tệp tải lên bị mất khi ứng dụng khởi động lại. Dùng chính thức lâu dài nên chuyển sang gói trả phí hoặc máy chủ riêng như mục dưới.
+
 ## Cài đặt trên máy chủ (Docker)
 
 1. Máy chủ Linux có Docker và Docker Compose (VD: 4 CPU, 8 GB RAM, 200 GB SSD).

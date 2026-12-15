@@ -1,0 +1,32 @@
+# Triển khai một chạm lên Render (https://render.com): ứng dụng web + PostgreSQL.
+# Bấm nút "Deploy to Render" trong README, nhập ADMIN_EMAIL và ADMIN_PASSWORD khi được hỏi.
+# Gói miễn phí: ứng dụng ngủ sau 15 phút không có ai truy cập (lần mở sau chờ ~1 phút),
+# CSDL miễn phí hết hạn sau 30 ngày; tệp tải lên mất khi ứng dụng khởi động lại.
+services:
+  - type: web
+    runtime: docker
+    name: qltt-rhm
+    plan: free
+    region: singapore
+    healthCheckPath: /dang-nhap
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: qltt-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: UPLOAD_DIR
+        value: /data/uploads
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: qltt-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+    databaseName: qltt
+    user: qltt
