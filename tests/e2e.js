@@ -57,6 +57,36 @@ async function visitAll(page, label, paths) {
   await pg.locator('tr', { hasText: 'thu.nghiem@gmail.com' }).locator('button:has-text("Duyệt")').click();
   await pg.waitForLoadState('networkidle');
   ok('approve user', (await pg.locator('button:has-text("Duyệt")').count()) === n0 - 1);
+  // thêm người dùng mới
+  await pg.goto(B + '/app/nguoi-dung');
+  await Promise.all([pg.waitForURL(/nguoi-dung\/them/), pg.click('a:has-text("Thêm người dùng")')]);
+  await pg.fill('input[name=fullName]', 'Bác sĩ Mới Thêm'); await pg.fill('input[name=email]', 'bs.moi@rhm.vn');
+  await pg.fill('input[name=phone]', '0912345678'); await pg.selectOption('select[name=role]', 'LECTURER');
+  await pg.fill('input[name=password]', 'Moi12345'); await pg.fill('input[name=title]', 'ThS.BS');
+  await pg.screenshot({ path: (process.env.SHOTS || '/tmp/shots') + '/07-them-nguoi-dung.png', fullPage: true });
+  await Promise.all([pg.waitForURL(/nguoi-dung\/\d+\?msg/), pg.click('button:has-text("Thêm người dùng")')]);
+  ok('create user', (await pg.content()).includes('Đã tạo tài khoản bs.moi@rhm.vn'));
+  const newUserUrl = pg.url().split('?')[0];
+  // email trùng bị chặn
+  await pg.goto(B + '/app/nguoi-dung/them');
+  await pg.fill('input[name=fullName]', 'Trùng'); await pg.fill('input[name=email]', 'bs.moi@rhm.vn');
+  await pg.click('button:has-text("Thêm người dùng")');
+  ok('duplicate email rejected', await pg.waitForSelector('text=đã có người dùng', { timeout: 10000 }).then(() => true, () => false));
+  // sửa người dùng
+  await pg.goto(newUserUrl);
+  await Promise.all([pg.waitForURL(/\/sua/), pg.click('a:has-text("Sửa thông tin")')]);
+  ok('edit form prefilled', (await pg.inputValue('input[name=phone]')) === '0912345678');
+  await pg.fill('input[name=fullName]', 'TS. Bác sĩ Đã Sửa'); await pg.fill('input[name=email]', 'bs.dasua@rhm.vn');
+  await pg.fill('input[name=position]', 'Phó khoa');
+  await pg.screenshot({ path: (process.env.SHOTS || '/tmp/shots') + '/08-sua-nguoi-dung.png', fullPage: true });
+  await Promise.all([pg.waitForURL(/nguoi-dung\/\d+\?msg/), pg.click('button:has-text("Lưu thay đổi")')]);
+  ok('edit user', (await pg.content()).includes('TS. Bác sĩ Đã Sửa') && (await pg.content()).includes('bs.dasua@rhm.vn'));
+  // cán bộ phòng không cấp được vai trò quản trị
+  await pg.goto(newUserUrl + '/sua');
+  ok('staff cannot pick admin role', (await pg.locator('select[name=role] option[value="ADMIN"]').count()) === 0);
+  await pg.goto(B + '/app/nguoi-dung/1/sua'); ok('staff cannot edit admin', !pg.url().endsWith('/sua'));
+  // người dùng mới đăng nhập bằng email mới
+  { const c2 = await browser.newContext(); const p2 = await c2.newPage(); await login(p2, 'bs.dasua@rhm.vn', 'Moi12345'); ok('edited user can login', p2.url().includes('/app')); await c2.close(); }
   // create course
   await pg.goto(B + '/app/khoa-hoc/moi');
   await pg.fill('input[name=code]', 'DT-TEST-01'); await pg.fill('input[name=title]', 'Khoá thử nghiệm tự động');

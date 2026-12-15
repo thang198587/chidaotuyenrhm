@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Role } from "@prisma/client";
 import { requireUser, ROLE_LABEL } from "@/lib/auth";
@@ -17,7 +18,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const canManage = u.id !== me.id && (u.role !== "ADMIN" || me.role === "ADMIN");
   return (
     <div>
-      <PageHeader title={u.fullName} subtitle={`${u.email} · ${ROLE_LABEL[u.role]} · Đăng nhập gần nhất: ${fmtDateTime(u.lastLoginAt) || "chưa"}`} />
+      <PageHeader title={u.fullName} subtitle={`${u.email} · ${ROLE_LABEL[u.role]} · Đăng nhập gần nhất: ${fmtDateTime(u.lastLoginAt) || "chưa"}`}
+        actions={(u.role !== "ADMIN" || me.role === "ADMIN") ? <><Link className="btn-primary" href={`/app/nguoi-dung/${u.id}/sua`}>Sửa thông tin</Link><Link className="btn-secondary" href="/app/nguoi-dung">Danh sách</Link></> : undefined} />
       <Flash msg={sp.msg} />
       {canManage && (
         <div className="card mb-6 flex flex-wrap items-end gap-4">
