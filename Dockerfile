@@ -16,4 +16,4 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -
 COPY --from=build --chown=node:node /app ./
 USER node
 EXPOSE 3000
-CMD ["sh", "-c", "npx prisma migrate deploy && npx next start"]
+CMD ["sh", "-c", "npx prisma migrate deploy && node scripts/bootstrap-admin.js && npx next start"]
