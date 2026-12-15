@@ -157,7 +157,7 @@ function act(fn,msg,err){fn();flash=msg?{msg,err}:null;render()}
 function nav(){
   const items=[["tong-quan","Bảng điều khiển"],["ho-so","Hồ sơ cá nhân"],["khoa-hoc","Khoá học & hội thảo"],["de-tai","Đề tài NCKH"],["tai-lieu","Tài liệu HTQT"],["tim-kiem","Tìm kiếm"]];
   if(isStaff())items.push(["nguoi-dung","Người dùng"],["bao-cao","Báo cáo thống kê"]);
-  return `<aside class="side"><div class="brand"><small>BV Răng Hàm Mặt TW Hà Nội</small><b>ĐT-QLNCKH&amp;HTQT</b></div><nav>${items.map(([k,l])=>`<a data-go="${k}" class="${view===k?"on":""}">${l}</a>`).join("")}</nav></aside>`;
+  return `<aside class="side"><div class="brand"><small>BV Răng Hàm Mặt TW Hà Nội</small><b>ĐT-QLNCKH&amp;HTQT</b></div><nav>${items.map(([k,l])=>`<a data-go="${k}" class="${view===k||view===k+"-sua"?"on":""}">${l}</a>`).join("")}</nav></aside>`;
 }
 function ph(t,sub,actions=""){return `<div class="ph"><div><h1>${esc(t)}</h1>${sub?`<p>${esc(sub)}</p>`:""}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${actions}</div></div>${flash?`<div class="flash ${flash.err?"err":""}">${esc(flash.msg)}</div>`:""}`}
 const exportBtn=`<button class="btn" data-x="export">Xuất Excel</button>`;
@@ -265,7 +265,22 @@ V["tim-kiem"]=()=>{
    ${q?`<p class="small">${hits.length} kết quả ${hits.length?`<button class="btn sm" data-x="export">Xuất Excel</button>`:""}</p><div class="card" style="padding:0 18px"><ul class="list">${hits.map(h=>`<li style="flex-direction:column;gap:2px"><span><span class="pill">${h[0]}</span> <a data-go="${h[3]}" ${h[4]?`data-id="${h[4]}"`:""}>${esc(h[1])}</a></span><span class="small muted">${esc(h[2])}</span></li>`).join("")||'<li class="muted">Không tìm thấy.</li>'}</ul></div>`:'<div class="card muted">Nhập từ khoá để bắt đầu.</div>'}`;
 };
 
-V["nguoi-dung"]=()=>ph("Quản lý người dùng","Duyệt đăng ký, cấp tài khoản, phân quyền",exportBtn)+`<div class="tw"><table><tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Khoa/Phòng</th><th>Trạng thái</th><th></th></tr>${DB.users.map(u=>`<tr><td>${esc(u.name)}</td><td>${u.email}</td><td>${u.role}</td><td>${esc(u.dep)}</td><td>${pill({ACTIVE:"Hoạt động",PENDING:"Chờ duyệt",LOCKED:"Đã khoá"}[u.status],u.status==="LOCKED"?"REJECTED":u.status)}</td><td>${u.id===me().id?"":`<button class="btn sm ${u.status==="PENDING"?"p":""}" data-x="ustatus" data-u="${u.id}">${u.status==="PENDING"?"Duyệt":u.status==="ACTIVE"?"Khoá":"Mở khoá"}</button>`}</td></tr>`).join("")}</table></div>`;
+const ROLES=["Cán bộ phòng","Giảng viên","Học viên"], DEPS=["Phòng ĐT-QLNCKH&HTQT","Khoa Phẫu thuật Hàm mặt","Khoa Chỉnh nha","Khoa Nha chu","Khoa Răng trẻ em","Ngoài bệnh viện"];
+V["nguoi-dung-sua"]=()=>{
+  const u=sel?DB.users.find(x=>x.id===sel):null, self=u&&u.id===me().id;
+  const fld=(l,n,v,t="text",req="")=>`<label><span class="small muted">${l}</span><input class="in" name="${n}" type="${t}" value="${esc(v||"")}" ${req}></label>`;
+  const opts=(arr,v)=>arr.map(x=>`<option ${x===v?"selected":""}>${esc(x)}</option>`).join("");
+  return ph(u?"Sửa người dùng: "+u.name:"Thêm người dùng",u?u.email:"Cấp tài khoản mới cho cán bộ, giảng viên hoặc học viên")+`<form data-f="user" class="card stack"><div id="uerr" style="display:contents"></div>
+   <h2>Thông tin tài khoản</h2><div class="grid g2">
+   ${fld("Họ và tên *","name",u?.name,"text","required")}${fld("Email đăng nhập *","email",u?.email,"email","required")}${fld("Số điện thoại","phone",u?.phone,"tel")}
+   <label><span class="small muted">Khoa / Phòng</span><select class="in" name="dep">${opts(DEPS,u?.dep)}</select></label>
+   ${self?`<p class="muted small">Bạn không thể tự đổi vai trò hoặc trạng thái của chính mình.</p>`:`<label><span class="small muted">Vai trò</span><select class="in" name="role">${opts(ROLES,u?.role||"Giảng viên")}</select></label>
+   <label><span class="small muted">Trạng thái</span><select class="in" name="status">${[["ACTIVE","Hoạt động"],["LOCKED","Đã khoá"]].concat(u?.status==="PENDING"?[["PENDING","Chờ duyệt"]]:[]).map(([k,l])=>`<option value="${k}" ${k===(u?.status||"ACTIVE")?"selected":""}>${l}</option>`).join("")}</select></label>`}
+   ${fld(u?"Đặt mật khẩu mới (để trống nếu không đổi)":"Mật khẩu (để trống để hệ thống tạo mật khẩu tạm)","pw","","password")}
+   ${fld("Học hàm, học vị","title",u?.title)}${fld("Chức vụ","position",u?.position)}</div>
+   <div style="display:flex;gap:8px"><button class="btn p">${u?"Lưu thay đổi":"Thêm người dùng"}</button><button type="button" class="btn" data-go="nguoi-dung">Huỷ</button></div></form>`;
+};
+V["nguoi-dung"]=()=>ph("Quản lý người dùng","Duyệt đăng ký, cấp tài khoản, phân quyền",`<button class="btn p" data-go="nguoi-dung-sua">+ Thêm người dùng</button>`+exportBtn)+`<div class="tw"><table><tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Khoa/Phòng</th><th>Trạng thái</th><th></th></tr>${DB.users.map(u=>`<tr><td>${esc(u.name)}</td><td>${u.email}</td><td>${u.role}</td><td>${esc(u.dep)}</td><td>${pill({ACTIVE:"Hoạt động",PENDING:"Chờ duyệt",LOCKED:"Đã khoá"}[u.status],u.status==="LOCKED"?"REJECTED":u.status)}</td><td style="white-space:nowrap"><button class="btn sm" data-go="nguoi-dung-sua" data-id="${u.id}">Sửa</button> ${u.id===me().id?"":`<button class="btn sm ${u.status==="PENDING"?"p":""}" data-x="ustatus" data-u="${u.id}">${u.status==="PENDING"?"Duyệt":u.status==="ACTIVE"?"Khoá":"Mở khoá"}</button>`}</td></tr>`).join("")}</table></div>`;
 
 V["bao-cao"]=()=>{
   const bars=(t,data)=>{const max=Math.max(1,...data.map(x=>x[1]));return `<div class="card"><h2>${t}</h2><ul class="list bars">${data.map(([l,v])=>`<li><span class="muted small">${l}</span><span class="bar"><i style="width:${v/max*100}%"></i></span><b style="text-align:right">${v}</b></li>`).join("")}</ul></div>`};
@@ -317,6 +332,16 @@ document.addEventListener("click",ev=>{
 });
 document.addEventListener("submit",ev=>{
   ev.preventDefault(); const f=ev.target, k=f.dataset.f;
+  if(k==="user"){
+    const v=n=>(f[n]?.value||"").trim(), email=v("email").toLowerCase(), u=sel?DB.users.find(x=>x.id===sel):null;
+    if(!v("name")||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("#uerr").innerHTML=`<div class="flash err">${esc("Vui lòng nhập họ tên và email hợp lệ.")}</div>`;return}
+    if(DB.users.some(x=>x.email===email&&x!==u)){$("#uerr").innerHTML=`<div class="flash err">${esc(`Email ${email} đã có người dùng.`)}</div>`;return}
+    const pw=v("pw"); if(pw&&(pw.length<8||!/[A-Za-z]/.test(pw)||!/\d/.test(pw))){$("#uerr").innerHTML=`<div class="flash err">${esc("Mật khẩu tối thiểu 8 ký tự, có cả chữ và số.")}</div>`;return}
+    const data={name:v("name"),email,phone:v("phone"),dep:v("dep"),title:v("title"),position:v("position")};
+    if(f.role)data.role=f.role.value; if(f.status)data.status=f.status.value;
+    if(u){Object.assign(u,data);Object.values(USERS).forEach(x=>{if(x.id===u.id)x.name=u.name});return go("nguoi-dung",null,`Đã lưu thông tin ${u.name}.`)}
+    DB.users.push({id:Math.max(...DB.users.map(x=>x.id))+1,status:"ACTIVE",role:"Giảng viên",...data});
+    return go("nguoi-dung",null,pw?`Đã tạo tài khoản ${email}.`:`Đã tạo tài khoản ${email}. Mật khẩu tạm: Rhm${Math.floor(100000+Math.random()*900000)}!`)}
   if(k==="search"){sel=f.q.value;flash=null;return render()}
   if(k==="quiz")return submitQuiz(f);
   if(k==="checkin"){const c=DB.courses.find(x=>x.id===sel),code=f.code.value.trim().toUpperCase(),s=c.sessions.find(x=>x.code===code);

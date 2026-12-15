@@ -4,7 +4,7 @@ import { requireUser, ROLE_LABEL } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { Badge, Field, Flash, PageHeader, statusTone } from "@/components/ui";
 import { USER_STATUS, fmtDate } from "@/lib/format";
-import { addDepartment, createUser, setStatus } from "@/app/actions/users";
+import { addDepartment, setStatus } from "@/app/actions/users";
 
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const me = await requireUser("STAFF");
@@ -17,11 +17,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     db.user.findMany({ where, include: { department: true }, orderBy: [{ status: "asc" }, { createdAt: "desc" }], take: 200 }),
     db.department.findMany({ orderBy: { name: "asc" } }),
   ]);
-  const roles = (Object.keys(ROLE_LABEL) as Role[]).filter((r) => me.role === "ADMIN" || (r !== "ADMIN" && r !== "STAFF"));
   return (
     <div>
       <PageHeader title="Quản lý người dùng" subtitle="Duyệt đăng ký, cấp tài khoản, phân quyền"
-        actions={<a className="btn-secondary" href={`/api/export?type=users`}>Xuất Excel</a>} />
+        actions={<><Link className="btn-primary" href="/app/nguoi-dung/them">+ Thêm người dùng</Link><a className="btn-secondary" href={`/api/export?type=users`}>Xuất Excel</a></>} />
       <Flash msg={sp.msg} />
       <form className="card mb-4 grid gap-3 sm:grid-cols-4">
         <input name="q" defaultValue={sp.q} placeholder="Tìm theo tên, email" className="input sm:col-span-2" />
@@ -46,7 +45,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                 <td><Badge tone={statusTone(u.status)}>{USER_STATUS[u.status]}</Badge></td>
                 <td>{fmtDate(u.createdAt)}</td>
                 <td className="whitespace-nowrap">
-                  {u.id !== me.id && (
+                  {(u.role !== "ADMIN" || me.role === "ADMIN") && <Link className="btn-secondary btn-sm mr-1" href={`/app/nguoi-dung/${u.id}/sua`}>Sửa</Link>}
+                  {u.id !== me.id && (u.role !== "ADMIN" || me.role === "ADMIN") && (
                     <form action={setStatus} className="inline">
                       <input type="hidden" name="id" value={u.id} />
                       <input type="hidden" name="status" value={u.status === "ACTIVE" ? "LOCKED" : "ACTIVE"} />
@@ -62,14 +62,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         </table>
       </div>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <form action={createUser} className="card grid gap-3">
-          <h2 className="h2">Cấp tài khoản cho cán bộ</h2>
-          <Field label="Họ và tên"><input name="fullName" required className="input" /></Field>
-          <Field label="Email"><input name="email" type="email" required className="input" /></Field>
-          <Field label="Vai trò"><select name="role" className="input" defaultValue="LECTURER">{roles.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}</select></Field>
-          <Field label="Khoa/Phòng"><select name="departmentId" className="input"><option value="">—</option>{departments.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</select></Field>
-          <div><button className="btn-primary">Tạo tài khoản</button></div>
-        </form>
         <div className="card">
           <h2 className="h2 mb-3">Danh mục khoa/phòng</h2>
           <ul className="mb-3 flex flex-wrap gap-2">{departments.map((d) => <li key={d.id}><Badge>{d.name}</Badge></li>)}</ul>

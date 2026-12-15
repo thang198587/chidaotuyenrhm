@@ -6,7 +6,7 @@
 
 | Module | Nội dung |
 | --- | --- |
-| Người dùng & phân quyền | Đăng ký (người ngoài viện, chờ duyệt), đăng nhập, khoá tạm sau 5 lần sai, 4 vai trò, cấp/đặt lại mật khẩu, danh mục khoa/phòng |
+| Người dùng & phân quyền | Đăng ký (người ngoài viện, chờ duyệt), đăng nhập, khoá tạm sau 5 lần sai, 4 vai trò, **thêm mới và sửa người dùng** (họ tên, email, điện thoại, khoa/phòng, vai trò, trạng thái, học hàm, chức vụ, đặt mật khẩu), cấp/đặt lại mật khẩu, danh mục khoa/phòng |
 | Hồ sơ cá nhân | Lý lịch khoa học: thông tin chung, bằng cấp, chứng chỉ (cảnh báo sắp hết hạn), quá trình công tác/đào tạo/HTQT, công trình khoa học |
 | Khoá học & hội thảo | Tạo/sửa/huỷ, đăng ký và duyệt học viên, tài liệu theo quyền, lịch học, điểm danh bằng QR hoặc mã, bảng điểm danh |
 | Kiểm tra trực tuyến | Ngân hàng câu hỏi trắc nghiệm, đếm giờ, tự nộp khi hết giờ, xáo đề, chấm tự động, xem đáp án |
